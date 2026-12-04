@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Освещение: Flat и Gouraud</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Освещение: Flat и Gouraud</h1>
+
+  <main>
+    <section class="scene">
+      <canvas id="canvas" width="800" height="600"></canvas>
+    </section>
+
+    <section class="panel">
+      <fieldset>
+        <legend>Модель</legend>
+        <label>Тип модели:
+          <select id="modelSelect">
+            <option value="cube">Куб 2×2×2</option>
+            <option value="box">Параллелепипед 3×1×2</option>
+            <option value="pyramid">Пирамида</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Режим отрисовки</legend>
+        <label><input type="radio" name="renderMode" value="wire"> Каркас</label>
+        <label><input type="radio" name="renderMode" value="fill" checked> Закрашенная модель</label>
+        <label><input type="checkbox" id="cullingCheck" checked> Отсечение обратных граней</label>
+        <label>Цвет передней грани: <input type="color" id="colorA" value="#e74c3c"></label>
+        <label>Цвет верхней грани: <input type="color" id="colorB" value="#3498db"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Освещение</legend>
+        <label><input type="radio" name="shading" value="flat" checked> Flat Shading</label>
+        <label><input type="radio" name="shading" value="gouraud"> Gouraud Shading</label>
+        <label><input type="checkbox" id="smoothCheck"> Сглаженные нормали вершин (для Gouraud)</label>
+        <div class="row"><label>Ambient: <output id="ambientOut">0.15</output></label>
+          <input type="range" id="ambient" min="0" max="1" step="0.05" value="0.15"></div>
+        <div class="row"><label>Strength: <output id="strengthOut">0.85</output></label>
+          <input type="range" id="strength" min="0" max="1.5" step="0.05" value="0.85"></div>
+        <div class="row"><label>Свет X: <output id="lightXOut">0.00</output></label>
+          <input type="range" id="lightX" min="-1" max="1" step="0.05" value="0"></div>
+        <div class="row"><label>Свет Y: <output id="lightYOut">0.00</output></label>
+          <input type="range" id="lightY" min="-1" max="1" step="0.05" value="0"></div>
+        <div class="row"><label>Свет Z: <output id="lightZOut">-1.00</output></label>
+          <input type="range" id="lightZ" min="-1" max="1" step="0.05" value="-1"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Освещение выбранной грани</legend>
+        <label>Грань:
+          <select id="faceSelect"></select>
+        </label>
+        <pre id="lightInfo"></pre>
+      </fieldset>
+
+      <fieldset>
+        <legend>Преобразования</legend>
+        <div class="row"><label>Поворот X: <output id="angleXOut">0°</output></label>
+          <input type="range" id="angleX" min="-360" max="360" step="1" value="0"></div>
+        <div class="row"><label>Поворот Y: <output id="angleYOut">0°</output></label>
+          <input type="range" id="angleY" min="-360" max="360" step="1" value="0"></div>
+        <div class="row"><label>Поворот Z: <output id="angleZOut">0°</output></label>
+          <input type="range" id="angleZ" min="-360" max="360" step="1" value="0"></div>
+        <div class="row"><label>Масштаб: <output id="scaleOut">1.00</output></label>
+          <input type="range" id="scale" min="0.2" max="3" step="0.05" value="1"></div>
+        <div class="row"><label>Расстояние tz: <output id="distOut">5.0</output></label>
+          <input type="range" id="dist" min="1.5" max="15" step="0.1" value="5"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Проекция</legend>
+        <label><input type="radio" name="projection" value="ortho"> Ортографическая</label>
+        <label><input type="radio" name="projection" value="persp" checked> Перспективная</label>
+        <div class="row"><label>Фокус f: <output id="focalOut">300</output></label>
+          <input type="range" id="focal" min="50" max="800" step="10" value="300"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Тест перекрытия (два треугольника)</legend>
+        <label><input type="checkbox" id="testCheck"> Показать тест перекрытия</label>
+        <button id="swapOrderBtn">Поменять порядок рисования</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Управление</legend>
+        <button id="playBtn">⏸ Пауза</button>
+        <button id="resetBtn">Сброс</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Диагностика</legend>
+        <pre id="diag"></pre>
+      </fieldset>
+
+      <fieldset>
+        <legend>Выбранная вершина</legend>
+        <label>Индекс:
+          <select id="vertexSelect"></select>
+        </label>
+        <pre id="info"></pre>
+      </fieldset>
+
+      <fieldset>
+        <legend>Матрица модели 4×4 (T · Rz · Ry · Rx · S)</legend>
+        <pre id="matrix"></pre>
+      </fieldset>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
